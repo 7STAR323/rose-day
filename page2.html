@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh; /* allow scroll */
+      background: radial-gradient(circle at top, #ffd6e7, #ff4d94);
+      font-family: "Segoe UI", sans-serif;
+      color: black;
+      text-align: center;
+      overflow-x: hidden; /* only hide sideways scroll */
+      display: flex;
+      justify-content: center;
+      padding: 40px 0; /* space for scrolling */
+    }
+
+    .overlay-hearts {
+      position: fixed; /* cover full screen */
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: rgba(255,255,255,0.7);
+      transform: rotate(45deg);
+      animation: floatUp linear infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: rgba(255,255,255,0.7);
+      border-radius: 50%;
+    }
+
+    .heart::before { top: -9px; left: 0; }
+    .heart::after { left: -9px; top: 0; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(45deg); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-110vh) rotate(45deg); opacity: 0; }
+    }
+
+    .card {
+      color: black;
+      max-width: 600px;
+      width: 90%;
+      padding: 40px 30px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+      animation: fadeIn 2s ease forwards;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      animation: glow 2.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff; }
+      to { text-shadow: 0 0 25px #fff, 0 0 40px #ffb3d1; }
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin: 10px 0;
+      opacity: 0;
+      animation: textFade 1.2s ease forwards;
+    }
+
+    p:nth-of-type(1) { animation-delay: 0.5s; }
+    p:nth-of-type(2) { animation-delay: 1.2s; }
+    p:nth-of-type(3) { animation-delay: 1.9s; }
+    p:nth-of-type(4) { animation-delay: 2.6s; }
+    p:nth-of-type(5) { animation-delay: 3.1s; }
+    p:nth-of-type(6) { animation-delay: 3.7s; }
+    p:nth-of-type(7) { animation-delay: 4.3s; }
+    p:nth-of-type(8) { animation-delay: 4.9s; }
+    p:nth-of-type(9) { animation-delay: 5.6s; }
+    p:nth-of-type(10) { animation-delay: 6.2s; }
+    p:nth-of-type(11) { animation-delay: 6.9s; }
+    p:nth-of-type(12) { animation-delay: 7.1s; }
+    p:nth-of-type(13) { animation-delay: 7.7s; }
+    p:nth-of-type(14) { animation-delay: 8.3s; }
+    p:nth-of-type(15) { animation-delay: 8.9s; }
+    p:nth-of-type(16) { animation-delay: 9.6s; }
+    p:nth-of-type(17) { animation-delay: 10.2s; }
+    p:nth-of-type(18) { animation-delay: 10.9s; }
+    p:nth-of-type(19) { animation-delay: 11.6s; }
+    p:nth-of-type(20) { animation-delay: 11.9s; }
+    p:nth-of-type(21) { animation-delay: 12.2s; }
+    p:nth-of-type(22) { animation-delay: 12.6s; }
+    p:nth-of-type(23) { animation-delay: 13.9s; }
+    p:nth-of-type(24) { animation-delay: 13.3s; }
+    p:nth-of-type(25) { animation-delay: 14.6s; }
+    p:nth-of-type(26) { animation-delay: 14.9s; }
+    p:nth-of-type(27) { animation-delay: 15.3s; }
+    p:nth-of-type(28) { animation-delay: 15.6s; }
+    p:nth-of-type(29) { animation-delay: 15.9s; }
+    p:nth-of-type(30) { animation-delay: 16.3s; }
+
+    @keyframes textFade {
+      to { opacity: 1; }
+    }
+
+    .final {
+      margin-top: 25px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      opacity: 0;
+      animation: textFade 1.5s ease forwards 4s;
+    }
+
+    .buttons {
+      margin-top: 25px;
+    }
+
+    button {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      background: #ff4d88;
+      color: white;
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 30px 20px; }
+      h1 { font-size: 1.8rem; }
+      p { font-size: 1rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="overlay-hearts" id="hearts"></div>
+
+  <div class="card">
+    <h1>Wifeyy❤️</h1>
+
+    <p>I know I hurt you…</p>
+    <p>And I know sorry is not enough anymore…</p>
+    <p>But one thing is still true </p>
+    <p>I’m still here… and I’m not giving up on us.</p>
+
+    <div class="middle">
+      <p>mai har bar bohot mistakes karta hu pata h</p> 
+      <p>tumhe bohot hurt karta hu😔 per mai kabhi aise</p>
+      <p>nhi karna chahta hu😔 shorry na Wifeyy❤️😔 pata h</p>
+      <p>tumhari liya itna easy bhi nhi hoga mere per fir se</p>
+      <p>believe karna per Wifeyy❤️😔 mai sachi mai is baar</p>
+      <p>disappoint nhi karunga mera bacha❤️🥺 sachi is baar</p>
+      <p>sachi mai tumhe samjhunga na Wifeyy❤️🥺 tum meri liya</p>
+      <p>important ho bohot zyada🥺 or feel karwaunga ik words</p>
+      <p>i mean bolna or feel karwana bohot alag h 🥺</p>
+      <p>im shorry 🥺 ki mai tumhe itna zyada hurt karta hu 🥺</p>
+      <p>pata h ?🥺 mai har baar darta rehta hu ki mera aise rehne se</p>
+      <p>tumhe hurt hoga or mai tumhe kabhi sahi se rakhta bhi nhi hu🥺</p>
+      <p>har baar tumhe hurt karta rehta hu 🥺shorry na Wifeyy❤️🥺</p>
+      <p>har baar darta rehta hu ki jab tak mai tumhe sahi treat karne</p>
+      <p>lag jau tab tak tumhe mera pyar he nhi chahiye🥺 tum mere se</p>
+      <p>thak jao 🥺 fir tumhe bs itna frk padega he h ya nhi 🥺 hamara</p>
+      <p>relationshp he dead ho jayega🥺 agar hamare bich feeling he nhi h toh🥺</p>
+      <p>shorry 🥺 mere aise harkaton ke wajah se 🥺 shorry 🥺</p>
+      <p>tum mere se thak nhi jao na Wifeyy❤️🥺 plez tumhe koi zarurat</p>
+      <p>nhi h na Wifeyy❤️🥺 ki tum mere ko sikhao ki kese treat karna h</p>
+      <p>wagera wagera🥺 plez mere ko ek or chance dedo na Wifeyy❤️🥺 plez</p>
+      <p>mere ko nhi pata kese sahi karu per 🥺 tum ho meri liya bohot important🥺</p>
+      <p>mai nhi reh skta tumhare bina🥺 mere ko tumhare sath aise he bhi nhi rehna h🥺</p>
+      <p>mere ko tumhe happy rakhna h 🥺 or rakhunga na Wifeyy❤️🥺 mai manaya karunga🥺</p>
+      <p>tumhare dad level tak mana lunga🥺 plez maf kardo na mera pyara sa bacha❤️🥺</p>
+    </div>
+
+    <div class="final">I love you. Always. 🌹</div>
+
+    <div class="buttons">
+      <button onclick="goNext()">yelo apkiliya ❤️</button>
+    </div>
+  </div>
+
+  <script>
+    function goNext() {
+      window.location.href = "page3.html";
+    }
+
+    const container = document.getElementById("hearts");
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.bottom = "-20px";
+      heart.style.animationDuration = 5 + Math.random() * 5 + "s";
+
+      container.appendChild(heart);
+      setTimeout(() => heart.remove(), 10000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+</body>
+</html>

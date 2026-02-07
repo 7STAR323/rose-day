@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Rose Day ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top, #5255eb, #273152);
+  font-family: "Segoe UI", sans-serif;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+}
+
+/* Floating hearts layer */
+.overlay-hearts {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ❤️ GLOWING RED HEART */
+.heart {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #ff2e4d;
+  transform: rotate(45deg);
+  animation: floatUp linear infinite, heartGlow 1.8s ease-in-out infinite alternate;
+  opacity: 0.9;
+  box-shadow: 0 0 8px #ff2e4d, 0 0 16px #ff2e4d, 0 0 24px #ff6b81;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #ff2e4d;
+  border-radius: 50%;
+}
+
+.heart::before { top: -9px; left: 0; }
+.heart::after { left: -9px; top: 0; }
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(45deg); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-110vh) rotate(45deg); opacity: 0; }
+}
+
+/* ❤️ glow animation for hearts */
+@keyframes heartGlow {
+  from { box-shadow: 0 0 6px #ff2e4d, 0 0 12px #ff2e4d, 0 0 18px #ff6b81; }
+  to   { box-shadow: 0 0 14px #ff2e4d, 0 0 28px #ff2e4d, 0 0 40px #ff6b81; }
+}
+
+/* Main card */
+.container {
+  position: relative;
+  z-index: 2;
+  padding: 25px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+}
+
+img {
+  width: 220px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.buttons {
+  margin-top: 18px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+  background: #8b8dff;
+  box-shadow: 0 0 12px rgba(139,141,255,0.6);
+
+}
+
+/* Center popup */
+.popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #8b8dff;
+  box-shadow: 0 0 12px rgba(139,141,255,0.6);
+  padding: 14px 20px;
+  border-radius: 6px;
+  display: none;
+  animation: fade 5s forwards;
+  z-index: 3;
+}
+
+@keyframes fade {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay-hearts" id="hearts"></div>
+
+<div class="container">
+  <img src="images/rose.jpeg" alt="rose image" />
+  <h1>Happy Rose day meri jaan 🌹✨</h1>
+  <p>Shorry mere ko maf kardena 🥺</p>
+
+  <div class="buttons">
+    <button onclick="goNext()" id="yesBtn">maf kardeti hu mera bacha ko ❤️</button>
+    <button onclick="moveNo()" id="noBtn">mai nhi karungi maf</button>
+  </div>
+</div>
+
+<div class="popup" id="popup"></div>
+
+<script>
+let clickCount = 0;
+
+function showPopup(text) {
+  const popup = document.getElementById("popup");
+  popup.innerText = text;
+  popup.style.display = "block";
+  setTimeout(() => popup.style.display = "none", 5000);
+}
+
+function moveNo() {
+  const btn = document.getElementById("noBtn");
+  clickCount++;
+
+  btn.style.position = "absolute";
+  btn.style.top = "12px";
+  btn.style.left = "12px";
+
+  if (clickCount === 1) {
+    showPopup("shorry na 🥺 wifey ❤️ maf kardo na 🥺 plez na 🥺");
+    document.getElementById("yesBtn").innerText =
+      "ek baar click toh karo 🥺 tumhe samjhata hu na sab kuch";
+  } else {
+    showPopup("oyee samjhata hu na 🥺 sachi na wifey ❤️🥺 plez trust karo 🥺");
+  }
+}
+
+function goNext() {
+  window.location.href = "page2.html";
+}
+
+/* ❤️ WORKING FLOATING HEARTS */
+window.onload = function () {
+  const container = document.getElementById("hearts");
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.bottom = "-20px";
+    heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+
+    container.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+  }
+
+  setInterval(createHeart, 250);
+};
+</script>
+
+</body>
+</html>

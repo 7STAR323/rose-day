@@ -1,0 +1,112 @@
+<!-- PAGE 3: Ice cream + Flowers -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Wifey ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      /* 🤎 Creamy brown romantic background */
+      background: linear-gradient(135deg, #f5e6d3, #d2a679);
+
+      font-family: "Segoe UI", sans-serif;
+      text-align: center;
+      color: #3b2a1a; /* warm brown text */
+    }
+
+    .card {
+      background: rgba(255, 248, 240, 0.95); /* soft cream card */
+      padding: 40px 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 35px rgba(90, 60, 30, 0.25);
+      max-width: 420px;
+      width: 90%;
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      margin-bottom: 15px;
+      color: #8b5e3c; /* chocolate heading */
+    }
+
+    p {
+      line-height: 1.7;
+    }
+
+    /* ⭐ IMAGE SIZE FIX */
+    img {
+      width: 180px;
+      max-width: 100%;
+      height: auto;
+      border-radius: 15px;
+      margin: 15px 0;
+      box-shadow: 0 6px 20px rgba(90, 60, 30, 0.25);
+    }
+
+    .emoji {
+      font-size: 48px;
+      margin: 15px 0;
+      animation: float 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0); }
+      to { transform: translateY(-10px); }
+    }
+
+    /* 🤎 Matching creamy brown button */
+    button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 12px;
+      background: #a47149;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.25s ease;
+      box-shadow: 0 4px 15px rgba(90, 60, 30, 0.35);
+    }
+
+    button:hover {
+      background: #8b5e3c;
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(90, 60, 30, 0.45);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Yeh tumhare liye 🍦🌸</h1>
+
+    <img src="images/icecream.jpeg" alt="icecream" />
+
+    <p>
+      yelo apka icecream ❤️🫣  
+      aur sirf tumhe smile karte hue dekhna h ❤️
+    </p>
+
+    <button onclick="goNext()">abhi aur bhi hai ❤️</button>
+  </div>
+
+  <script>
+    function goNext() {
+      window.location.href = "page4.html";
+    }
+  </script>
+</body>
+</html>
